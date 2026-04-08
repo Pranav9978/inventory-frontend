@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import axios from "axios";
 import "./Dashboard-Page.css";
+import { API } from "../config";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -31,10 +32,10 @@ const Dashboard = () => {
           outOfStockRes,
           pendingOrderRes,
         ] = await Promise.all([
-          axios.get("http://localhost:8080/categorie/count"),
-          axios.get("http://localhost:8080/stocks/count"),
-          axios.get("http://localhost:8080/stocks/outofstock"),
-          axios.get("http://localhost:8080/orders/pending/count"),
+          axios.get(`${API}/categorie/count`),
+          axios.get(`${API}/stocks/count`),
+          axios.get(`${API}/stocks/outofstock`),
+          axios.get(`${API}/orders/pending/count`),
         ]);
 
         setSummaryData({

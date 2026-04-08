@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Select from "react-select";
 import "./OrderForm.css";
+import { API } from "../config";
 
 const OrderForm = () => {
   const [products, setProducts] = useState([]);
@@ -23,7 +24,7 @@ const OrderForm = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/categorie");
+      const res = await axios.get(`${API}/categorie`);
       setProducts(res.data);
     } catch (err) {
       console.error("Error fetching products:", err);
@@ -32,7 +33,7 @@ const OrderForm = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/orders");
+      const res = await axios.get(`${API}/orders`);
       setOrders(res.data);
     } catch (err) {
       console.error("Error fetching orders:", err);
@@ -61,13 +62,13 @@ const OrderForm = () => {
     e.preventDefault();
     try {
       if (editMode && editingOrderId) {
-        await axios.put(`http://localhost:8080/orders/${editingOrderId}`, {
+        await axios.put(`${API}/orders/${editingOrderId}`, {
           ...formData,
           productId: Number(formData.productId),
         });
         alert("✅ Order updated!");
       } else {
-        await axios.post("http://localhost:8080/orders", {
+        await axios.post(`${API}/orders`, {
           ...formData,
           productId: Number(formData.productId),
         });
@@ -103,7 +104,7 @@ const OrderForm = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this order?")) {
       try {
-        await axios.delete(`http://localhost:8080/orders/${id}`);
+        await axios.delete(`${API}/orders/${id}`);
         alert("🗑️ Order deleted.");
         fetchOrders();
       } catch (err) {

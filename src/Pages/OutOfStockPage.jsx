@@ -4,9 +4,10 @@ import axios from "axios";
 import OutOfStockTable from "./OutOfStockTable";
 import OrderForm from "./OrderForm";
 import "./OutOfStockPage.css";
+import { API } from "../config";
 
-const STOCK_API = "http://localhost:8080/stocks";
-const PRODUCT_API = "http://localhost:8080/categorie";
+const STOCK_API = `${API}/stocks`;
+const PRODUCT_API = `${API}/categorie`;
 
 const OutOfStockPage = () => {
   const [stocks, setStocks] = useState([]);

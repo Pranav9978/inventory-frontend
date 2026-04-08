@@ -3,9 +3,10 @@ import axios from "axios";
 import "./StockManager.css";
 import Select from "react-select";
 import OutOfStockTable from "./OutOfStockTable";
+import { API } from "../config";
 
-const STOCK_API = "http://localhost:8080/stocks";
-const PRODUCT_API = "http://localhost:8080/categorie";
+const STOCK_API = `${API}/stocks`;
+const PRODUCT_API = `${API}/categorie`;
 
 const StockManager = () => {
   const [stocks, setStocks] = useState([]);

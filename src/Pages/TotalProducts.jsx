@@ -2,8 +2,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./TotalProducts.css"; 
+import { API } from "../config";
 
-const API_URL = "http://localhost:8080/categorie"; 
+const API_URL = `${API}/categorie`; 
 
 const TotalProducts = () => {
   const [products, setProducts] = useState([]);
