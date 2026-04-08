@@ -3,10 +3,9 @@ import axios from "axios";
 import "./StockManager.css";
 import Select from "react-select";
 import OutOfStockTable from "./OutOfStockTable";
-import { API } from "../config";
 
-const STOCK_API = `${API}/stocks`;
-const PRODUCT_API = `${API}/categorie`;
+const STOCK_API = "https://inventory-backend-r71l.onrender.com/stocks";
+const PRODUCT_API = "https://inventory-backend-r71l.onrender.com/categories";
 
 const StockManager = () => {
   const [stocks, setStocks] = useState([]);

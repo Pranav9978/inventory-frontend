@@ -4,10 +4,9 @@ import axios from "axios";
 import OutOfStockTable from "./OutOfStockTable";
 import OrderForm from "./OrderForm";
 import "./OutOfStockPage.css";
-import { API } from "../config";
 
-const STOCK_API = `${API}/stocks`;
-const PRODUCT_API = `${API}/categorie`;
+const STOCK_API = "https://inventory-backend-r71l.onrender.com/stocks";
+const PRODUCT_API = "https://inventory-backend-r71l.onrender.com/categories";
 
 const OutOfStockPage = () => {
   const [stocks, setStocks] = useState([]);

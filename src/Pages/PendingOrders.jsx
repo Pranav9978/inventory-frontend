@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./PendingOrders.css";
-import { API } from "../config";
 
 const PendingOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -15,7 +14,7 @@ const PendingOrders = () => {
   
   const fetchOrders = async () => {
     try {
-      const response = await axios.get(`${API}/orders`);
+      const response = await axios.get("https://inventory-backend-r71l.onrender.com/orders");
       setOrders(response.data);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -24,7 +23,7 @@ const PendingOrders = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get(`${API}/products`);
+      const response = await axios.get("https://inventory-backend-r71l.onrender.com/products");
       setProducts(response.data);
     } catch (error) {
       console.error("Error fetching products:", error);

@@ -11,7 +11,6 @@ import {
 } from "recharts";
 import axios from "axios";
 import "./Dashboard-Page.css";
-import { API } from "../config";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -32,10 +31,10 @@ const Dashboard = () => {
           outOfStockRes,
           pendingOrderRes,
         ] = await Promise.all([
-          axios.get(`${API}/categorie/count`),
-          axios.get(`${API}/stocks/count`),
-          axios.get(`${API}/stocks/outofstock`),
-          axios.get(`${API}/orders/pending/count`),
+          axios.get("https://inventory-backend-r71l.onrender.com/categories/count"),
+          axios.get("https://inventory-backend-r71l.onrender.com/stocks/count"),
+          axios.get("https://inventory-backend-r71l.onrender.com/stocks/outofstock"),
+          axios.get("https://inventory-backend-r71l.onrender.com/orders/pending/count"),
         ]);
 
         setSummaryData({

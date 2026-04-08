@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./ProductManager.css";
-import { API } from "../config";
 
-const PRODUCT_API = `${API}/categorie`;
-const CATEGORY_API = `${API}/categories`;
+const PRODUCT_API = "https://inventory-backend-r71l.onrender.com/categories";
+const CATEGORY_API = "https://inventory-backend-r71l.onrender.com/categories";
 
 const ProductManager = () => {
   const [products, setProducts] = useState([]);

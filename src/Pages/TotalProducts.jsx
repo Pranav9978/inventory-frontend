@@ -2,9 +2,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./TotalProducts.css"; 
-import { API } from "../config";
 
-const API_URL = `${API}/categorie`; 
+const API_URL = "https://inventory-backend-r71l.onrender.com/categories"; 
 
 const TotalProducts = () => {
   const [products, setProducts] = useState([]);
