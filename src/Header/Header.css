@@ -1,0 +1,126 @@
+/* Header.css */
+
+/* Top banner style */
+.head {
+  text-align: center;
+  background: linear-gradient(135deg, #2f3e46, #354f52);
+  color: #ffffff;
+  padding: 0.5rem 0;
+}
+
+.head h1 {
+  font-size: 2.2rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Navbar container */
+.header {
+  background: linear-gradient(135deg, #2f3e46, #354f52);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar styling */
+.navabar-data {
+  background: transparent;
+  padding: 0.5rem 1rem;
+}
+
+/* Brand text (logo + title) */
+.brand-text {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.brand-text:hover {
+  color: #ffc107;
+  text-decoration: none;
+  transform: scale(1.05);
+}
+
+/* Navbar links */
+.nav-links .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin-left: 1.2rem;
+  font-size: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.3rem 0.5rem;
+}
+
+/* Hover underline effect */
+.nav-links .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background-color: #8884d8;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-links .nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-links .nav-link:hover {
+  color: #8884d8 !important;
+  transform: translateY(-2px);
+}
+
+/* Navbar toggler */
+.navbar-toggler {
+  background-color: #8884d8;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+  background-color: #8884d8;
+  transform: scale(1.05);
+}
+
+/* User icon */
+.nav-links .nav-link svg {
+  stroke-width: 1.8;
+  margin-top: -2px;
+  transition: all 0.3s ease;
+}
+
+.nav-links .nav-link:hover svg {
+  stroke: #8884d8;
+  transform: scale(1.1);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .head h1 {
+    font-size: 1.6rem;
+  }
+
+  .nav-links {
+    text-align: center;
+    background-color: #2f3e46;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .nav-links .nav-link {
+    display: block;
+    margin: 0.7rem 0;
+  }
+}
